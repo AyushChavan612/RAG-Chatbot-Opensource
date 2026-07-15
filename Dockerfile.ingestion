@@ -1,0 +1,19 @@
+FROM public.ecr.aws/lambda/python:3.12
+
+RUN dnf install -y wget tar gzip libXinerama cups-libs dbus-glib cairo java-21-amazon-corretto-headless && dnf clean all
+
+RUN wget -q https://downloadarchive.documentfoundation.org/libreoffice/old/7.6.7.2/rpm/x86_64/LibreOffice_7.6.7.2_Linux_x86-64_rpm.tar.gz -O lo.tar.gz && \
+    tar -xzf lo.tar.gz && \
+    cd LibreOffice_*/RPMS && \
+    rpm -Uvh *.rpm --nodeps && \
+    cd ../.. && \
+    rm -rf lo.tar.gz LibreOffice_*
+
+COPY requirements.txt ${LAMBDA_TASK_ROOT}
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY ingestion/ ${LAMBDA_TASK_ROOT}/ingestion/
+COPY ingest.py ${LAMBDA_TASK_ROOT}/
+COPY lambda_function.py ${LAMBDA_TASK_ROOT}/
+
+CMD [ "lambda_function.handler" ]

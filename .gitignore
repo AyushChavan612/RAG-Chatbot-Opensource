@@ -1,0 +1,41 @@
+# =========================
+# 1. Environment & Secrets
+# =========================
+# Catch the main .env and all the backups/local tests you created
+.env
+.env.*
+*.env
+
+# =========================
+# 2. Virtual Environments
+# =========================
+# Never commit the massive virtual environment folder
+venv/
+env/
+.venv/
+
+# =========================
+# 3. Temporary & Data Files
+# =========================
+# Ignore everything inside your tmp directory (the raw PDFs, nodes.json, manifest.json, etc.)
+tmp/
+
+# Alternatively, if you want to keep the tmp/ folder structure but ignore its contents:
+# tmp/*
+# !tmp/.gitkeep
+
+# =========================
+# 4. Python Cache
+# =========================
+# Ignore all the compiled Python bytecode folders scattered around
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# =========================
+# 5. OS & IDE Junk
+# =========================
+# Since you are on a shared Windows/Ubuntu setup using VS Code
+.vscode/
+Thumbs.db
